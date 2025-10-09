@@ -1,0 +1,86 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv
+venv/
+ENV/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# Documentation
+docs/_build/
+site/
+*.md
+!README.md
+
+# CI/CD
+.github/
+
+# Logs
+*.log
+logs/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Data (exclude databases from Docker images)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/*.log
+
+# Coverage reports
+coverage.xml
+htmlcov/
+
+# Build artifacts
+wheelhouse/
+.cache/
+tmp/
+
+# Node modules (if any)
+node_modules/
+
+# Jupyter
+.ipynb_checkpoints
+
+# Hatch
+.hatch/

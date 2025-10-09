@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  # Main application service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: opengovwelfareintegrity:latest
+    container_name: opengovwelfareintegrity-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENWELFAREINTEGRITY_DATABASE_URL=sqlite:///data/opengovwelfareintegrity.db
+      - OPENWELFAREINTEGRITY_LOG_LEVEL=INFO
+      - OPENWELFAREINTEGRITY_OLLAMA_BASE_URL=http://ollama:11434
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  # Datasette service for data visualization
+  datasette:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: opengovwelfareintegrity:latest
+    container_name: opengovwelfareintegrity-datasette
+    restart: unless-stopped
+    command: ["opengov-welfareintegrity", "serve-datasette", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    environment:
+      - OPENWELFAREINTEGRITY_DATABASE_URL=sqlite:///data/opengovwelfareintegrity.db
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data:ro  # Read-only access for Datasette
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Ollama service for local LLM
+  ollama:
+    image: ollama/ollama:latest
+    container_name: opengovwelfareintegrity-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  ollama-data:
+    driver: local
