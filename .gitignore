@@ -152,6 +152,8 @@ data/
 htmlcov/
 .coverage.*
 .pytest_cache/
+.benchmarks/
+.claude/
 
 # Logs
 *.log
