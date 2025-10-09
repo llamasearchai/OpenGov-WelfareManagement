@@ -1,6 +1,8 @@
 # OpenGov-WelfareManagement
 
-# OpenGov-WelfareManagement
+<p align="center">
+  <img src="OpenGov-WelfareIntegrity.png" alt="OpenGov Welfare Integrity Logo" width="800" />
+</p>
 
 **Comprehensive welfare fraud investigation and program integrity system for county social services departments conducting investigations under California POST standards**
 
